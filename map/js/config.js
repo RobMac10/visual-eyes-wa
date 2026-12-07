@@ -4,5 +4,5 @@ window.VEWA_CONFIG = {
   "titleShort": "Visual Eyes WA",
   "subtitle": "The Big Picture from Local Stories",
   "tagline": "A walk of the bounds through place and time.",
-  "version": "20261207f"
+  "version": "20261207g"
 };

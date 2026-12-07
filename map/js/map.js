@@ -210,7 +210,7 @@
       if (s.approxNote) html += '<p class="approx-note">' + escapeHtml(s.approxNote) + "</p>";
     }
     if (s.links && s.links.length) {
-      html += '<div class="links"><h3>See the official page</h3>';
+      html += '<div class="links"><h3>Look closer</h3>';
       s.links.forEach(function (link) {
         html += '<a class="link-btn" href="' + escapeAttr(link.url) +
           '" target="_blank" rel="noopener noreferrer">' + escapeHtml(link.label) + "</a>";
@@ -256,6 +256,20 @@
       intro.className = "region-intro";
       intro.textContent = r.intro;
       block.appendChild(intro);
+      if (r.links && r.links.length) {
+        var wrap = document.createElement("div");
+        wrap.className = "region-links";
+        r.links.forEach(function (link) {
+          var a = document.createElement("a");
+          a.className = "region-link";
+          a.href = link.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = link.label;
+          wrap.appendChild(a);
+        });
+        block.appendChild(wrap);
+      }
 
       STOPS.filter(function (s) { return s.region === r.id; }).forEach(function (s) {
         var btn = document.createElement("button");

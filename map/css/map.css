@@ -506,3 +506,18 @@ body {
   font-size: 10px !important;
   background: rgba(251, 248, 242, 0.9) !important;
 }
+
+.region-links {
+  padding: 0 0.95rem 0.7rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.region-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  line-height: 1.3;
+}
+.region-link:hover, .region-link:focus-visible { text-decoration: underline; }

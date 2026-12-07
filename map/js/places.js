@@ -13,35 +13,65 @@ VEWA.REGIONS = [
     "n": 2,
     "title": "The Town That Painted Itself",
     "place": "Collie and Harvey",
-    "intro": "Collie stands in the jarrah hills. Harvey sits in the irrigation country. The river of this valley is the first fact, and the town later set its own story on its walls."
+    "intro": "Collie stands in the jarrah hills. Harvey sits in the irrigation country. The river of this valley is the first fact, and the town later set its own story on its walls.",
+    "links": [
+      {
+        "label": "Collie Mural Trail",
+        "url": "https://www.colliemuraltrail.com/"
+      }
+    ]
   },
   {
     "id": "southwest",
     "n": 3,
     "title": "The Face on the Bay",
     "place": "Bunbury, Busselton and the South West",
-    "intro": "Two bays, and a harbour town that walks over its own wrecks. A jetty a town would not let die. The bay was here before all of it."
+    "intro": "Two bays, and a harbour town that walks over its own wrecks. A jetty a town would not let die. The bay was here before all of it.",
+    "links": [
+      {
+        "label": "A Walk Through Time (City of Bunbury)",
+        "url": "https://www.bunbury.wa.gov.au/bunbury-brighter/itineraries-in-bunbury/a-walk-through-time"
+      }
+    ]
   },
   {
     "id": "albany",
     "n": 4,
     "title": "The Place of Rain",
     "place": "Albany and the Great Southern",
-    "intro": "Albany holds the great southern harbour. Here the reader steps through into 1826, into the first years of the settlement, and later into the year the convoys sailed."
+    "intro": "Albany holds the great southern harbour. Here the reader steps through into 1826, into the first years of the settlement, and later into the year the convoys sailed.",
+    "links": [
+      {
+        "label": "PUBLIC Silo Trail",
+        "url": "https://www.publicsilotrail.com/"
+      }
+    ]
   },
   {
     "id": "wheatbelt",
     "n": 5,
     "title": "The Towers of the Plain",
     "place": "The Wheatbelt",
-    "intro": "Granite country, and later the wheat. The towers of the plain now carry the plain’s own story. The painted silos are named here, and are not shown."
+    "intro": "Granite country, and later the wheat. The towers of the plain now carry the plain’s own story. The painted silos are named here, and are not shown.",
+    "links": [
+      {
+        "label": "PUBLIC Silo Trail",
+        "url": "https://www.publicsilotrail.com/"
+      }
+    ]
   },
   {
     "id": "gold",
     "n": 6,
     "title": "Gold and Salt",
     "place": "Kalgoorlie, Menzies and Lake Ballard",
-    "intro": "Red earth and salt lakes. Gold in 1893, water in 1903, and fifty-one steel figures on a lake older than towns."
+    "intro": "Red earth and salt lakes. Gold in 1893, water in 1903, and fifty-one steel figures on a lake older than towns.",
+    "links": [
+      {
+        "label": "Lake Ballard",
+        "url": "https://lakeballard.com.au/"
+      }
+    ]
   },
   {
     "id": "midwest",
@@ -84,7 +114,7 @@ VEWA.STOPS = [
     "text": "1829. The Swan River Colony is proclaimed up the coast. Within a year Thomas Peel’s settlers are failing at Clarence, south of the river’s mouth. A memorial for that settlement stands at Nyerrbup Circle, dedicated in 2002.",
     "links": [
       {
-        "label": "Clarence Settlement Memorial (Monument Australia)",
+        "label": "See the memorial (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/landscape/settlement/display/60296-clarence-settlement-memorial"
       }
     ]
@@ -110,7 +140,16 @@ VEWA.STOPS = [
       "caption": "The bridge over the Murray at Pinjarra, photographed about 1900 to 1910.",
       "credit": "State Library of Western Australia, 009860P (via Wikimedia Commons). Public domain."
     },
-    "links": []
+    "links": [
+      {
+        "label": "See the historic photograph (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Murray_River_(Pinjarra_Bridge).jpg"
+      },
+      {
+        "label": "Heritage record of the Pinjarra crossing (inHerit)",
+        "url": "https://inherit.dplh.wa.gov.au/public/inventory/details/d510dac0-c6db-4868-96fc-3c8f12698772"
+      }
+    ]
   },
   {
     "id": "ewing-1893",
@@ -128,7 +167,12 @@ VEWA.STOPS = [
     "approximate": true,
     "approxNote": "The pin is on George Street, not a single wall.",
     "text": "1893. The railway from Perth reaches Pinjarra on 22 May, and runs through to Bunbury on 22 August. Robert Ewing’s mural in George Street puts that century on one wall. The mural is named here and is not shown.",
-    "links": []
+    "links": [
+      {
+        "label": "Photographs of Pinjarra railway station (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/Category:Pinjarra_railway_station"
+      }
+    ]
   },
   {
     "id": "coolup-mural-1918",
@@ -148,11 +192,11 @@ VEWA.STOPS = [
     "text": "Coolup sends the three Baker brothers, and one comes home. Ethel Rose McKay of Glen Isla joins the Army Nursing Service in 1915. In 2023 the district tells the same story again, in paint across the Coolup hall. The mural is named here and is not shown.",
     "links": [
       {
-        "label": "Coolup Community Hall decorated with Anzac mural (Farm Weekly)",
+        "label": "See the mural (Farm Weekly)",
         "url": "https://www.farmweekly.com.au/story/8174868/coolup-anzac-history-memorialised/"
       },
       {
-        "label": "New mural on Coolup Community Hall (Mandurah Mail)",
+        "label": "See the mural (Mandurah Mail)",
         "url": "https://www.mandurahmail.com.au/story/8161602/new-coolup-mural-depicts-stories-of-local-anzac-legends/"
       }
     ]
@@ -173,7 +217,20 @@ VEWA.STOPS = [
     "approximate": true,
     "approxNote": "Location approximate (the town, not a surveyed point on the memorial).",
     "text": "Pinjarra raises its war memorial in July 1923, for the men and women from the Murray townships who enlisted.",
-    "links": []
+    "links": [
+      {
+        "label": "See the memorial (Monument Australia)",
+        "url": "https://www.monumentaustralia.org/themes/conflict/multiple/display/61066-pinjarra-war-memorial"
+      },
+      {
+        "label": "Heritage record (inHerit, place 23944)",
+        "url": "https://inherit.dplh.wa.gov.au/public/inventory/details/3775c23d-2ef7-4774-92a1-1d457974494c"
+      },
+      {
+        "label": "See the memorial (Virtual War Memorial)",
+        "url": "https://vwma.org.au/explore/memorials/2808"
+      }
+    ]
   },
   {
     "id": "coolup-cross-1924",
@@ -191,7 +248,20 @@ VEWA.STOPS = [
     "approximate": true,
     "approxNote": "Location approximate (the town, not the foot of the cross).",
     "text": "Coolup raises a plain Celtic cross on 8 March 1924, unveiled by the Archbishop of Perth and Major General Sir J. J. Talbot Hobbs, carrying the names and one line: their deeds will ne’er forgotten be, their names will be remembered. A second name joins the cross after the next war.",
-    "links": []
+    "links": [
+      {
+        "label": "See the cross (Monument Australia)",
+        "url": "https://www.monumentaustralia.org/themes/conflict/multiple/display/60313-coolup-war-memorial"
+      },
+      {
+        "label": "Heritage record (inHerit, place 23893)",
+        "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/27781577-55f1-4b18-b721-f5d2acc0aa29"
+      },
+      {
+        "label": "See the memorial (Virtual War Memorial)",
+        "url": "https://vwma.org.au/explore/memorials/3896"
+      }
+    ]
   },
   {
     "id": "marrinup-1943",
@@ -211,7 +281,7 @@ VEWA.STOPS = [
     "text": "1943 to 1946. In the jarrah near Dwellingup, at Marrinup, the No. 16 prisoner-of-war camp holds Italian and, later, other prisoners. Interpretive signs stand on the old camp ground today.",
     "links": [
       {
-        "label": "Marrinup No. 16 POW Camp (inHerit, place 03103)",
+        "label": "Heritage record, Marrinup No. 16 POW Camp (inHerit)",
         "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/a8a772cd-f390-420a-9e04-3e5730701cf7"
       },
       {
@@ -247,12 +317,12 @@ VEWA.STOPS = [
     },
     "links": [
       {
-        "label": "Jones Family mural (Collie Mural Trail)",
+        "label": "See the mural (Collie Mural Trail)",
         "url": "https://www.colliemuraltrail.com/murals-1/donald-cook-jones-family"
       },
       {
-        "label": "Collie Mural Trail",
-        "url": "https://www.colliemuraltrail.com/"
+        "label": "Photograph of the Moira coal mine, about 1910 (Collections WA)",
+        "url": "https://collectionswa.net.au/items/6c30ec81-fd05-425b-8600-6b077175b0c4"
       }
     ]
   },
@@ -274,8 +344,12 @@ VEWA.STOPS = [
     "text": "The town argues the point on the wall of its Union Hall, where Fintan Magee painted a farmer with his dog beside a seated miner and called the work Three Workers. The mural is named here and is not shown.",
     "links": [
       {
-        "label": "Collie Mural Trail",
-        "url": "https://www.colliemuraltrail.com/murals"
+        "label": "See the mural (Collie Mural Trail)",
+        "url": "https://www.colliemuraltrail.com/murals-1/fintan-magee-three-workers"
+      },
+      {
+        "label": "Three Workers (WA Public Art Inventory)",
+        "url": "https://www.wapublicartinventory.com/inventory/three-workers-fintan-magee"
       }
     ]
   },
@@ -297,7 +371,7 @@ VEWA.STOPS = [
     "text": "1916 to 1932. At Harvey, the irrigation story is painted along Uduc Road. Harvey’s water and Collie’s dam belong to the same long job: to make the farms hold through a dry summer. The murals are named here and are not shown.",
     "links": [
       {
-        "label": "Harvey Mainstreet Murals (Harvey Region)",
+        "label": "See the murals (Harvey Region)",
         "url": "https://harveyregion.com.au/blog/operator/harvey-mainstreet-murals/"
       }
     ]
@@ -319,15 +393,15 @@ VEWA.STOPS = [
     "text": "1933. Wellington Dam is officially opened on 9 December, built in the depths of the Depression, and raised higher in later years. Reflections, unveiled on 19 February 2021, is 8,000 square metres, 34 metres high and about 366 metres wide. The mural is named here and is not shown. This map does not show its figures.",
     "links": [
       {
-        "label": "Reflections, Wellington Dam (Guido van Helten)",
+        "label": "See Reflections (Guido van Helten)",
         "url": "https://guidovanhelten.com/projects/wellingtondam-wa"
       },
       {
-        "label": "Reflections (Collie Mural Trail)",
+        "label": "See the mural (Collie Mural Trail)",
         "url": "https://www.colliemuraltrail.com/murals-1/guido-van-helten-reflections"
       },
       {
-        "label": "Dam mural unveiled near Collie (ABC News, 20 February 2021)",
+        "label": "Dam mural unveiled near Collie (ABC News)",
         "url": "https://www.abc.net.au/news/2021-02-20/worlds-largest-dam-mural-unveiled-near-collie/13169742"
       }
     ]
@@ -343,15 +417,19 @@ VEWA.STOPS = [
     "made": "",
     "place": "Collie",
     "remembers": "The long middle of the century, and the changing tools of the pit",
-    "lat": -33.3570,
+    "lat": -33.357,
     "lon": 116.1572,
     "approximate": true,
     "approxNote": "Location approximate (Collie, not a surveyed point on the wall).",
     "text": "Shakey painted the change as a timeline: Coal Mining Through the Ages, in two parts. A miner comes out of the pit on the first wall. Around the corner, the tools change across the years. The mural is named here and is not shown.",
     "links": [
       {
-        "label": "Collie Mural Trail",
-        "url": "https://www.colliemuraltrail.com/murals"
+        "label": "See the mural (Collie Mural Trail)",
+        "url": "https://www.colliemuraltrail.com/murals-2/shakey-jacob-butler-col-mining"
+      },
+      {
+        "label": "Coal Mining Through the Ages (WA Public Art Inventory)",
+        "url": "https://www.wapublicartinventory.com/inventory/coal-mining-through-the-ages-shakey"
       }
     ]
   },
@@ -371,7 +449,16 @@ VEWA.STOPS = [
     "approximate": true,
     "approxNote": "The pin is on Baudin Terrace, not a surveyed point on the bust.",
     "text": "1801. Nicolas Baudin’s expedition charts this coast and names Geographe Bay. A bust of Baudin stands on Bunbury’s waterfront walk today.",
-    "links": []
+    "links": [
+      {
+        "label": "See the bust (Streets of Bunbury)",
+        "url": "https://www.streetsofbunbury.com/bunbury-art/baudin-bust"
+      },
+      {
+        "label": "Baudin Expedition memorial (Monument Australia)",
+        "url": "https://www.monumentaustralia.org/themes/landscape/exploration/display/60208-baudin-expedition"
+      }
+    ]
   },
   {
     "id": "australind-1841",
@@ -391,7 +478,7 @@ VEWA.STOPS = [
     "text": "A settlement is laid out at Australind, just north of the harbour. A monument on Old Coast Road, dedicated in 1938, remembers that land settlement, and in this book it stands at the 1840s.",
     "links": [
       {
-        "label": "Australind Land Settlement (Monument Australia)",
+        "label": "See the monument (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/landscape/settlement/display/60055-australind-land-settlement"
       }
     ]
@@ -419,7 +506,7 @@ VEWA.STOPS = [
     },
     "links": [
       {
-        "label": "Timber Workers mural (Colourful World)",
+        "label": "See the mural (Colourful World)",
         "url": "https://sami-colourfulworld.blogspot.com/2021/06/monday-mural-timber-workers-ii.html"
       }
     ]
@@ -440,7 +527,20 @@ VEWA.STOPS = [
     "approximate": true,
     "approxNote": "The pin is at the bridge, not a single name on the walkway.",
     "text": "Twenty-nine ships are wrecked in and around Koombana Bay across the sailing years, so many that the bay earned a second name, Shipwreck Bay. The names and dates of all twenty-nine wrecks are set into the concrete of the walkway.",
-    "links": []
+    "links": [
+      {
+        "label": "Koombana Footbridge (Visit Bunbury Geographe)",
+        "url": "https://visitbunburygeographe.com.au/business/koombana-footbridge/"
+      },
+      {
+        "label": "A Walk Through Time (City of Bunbury)",
+        "url": "https://www.bunbury.wa.gov.au/bunbury-brighter/itineraries-in-bunbury/a-walk-through-time"
+      },
+      {
+        "label": "The wrecks of Koombana Bay (WA Museum pamphlet)",
+        "url": "https://museum.wa.gov.au/sites/default/files/Koombana.pdf"
+      }
+    ]
   },
   {
     "id": "busselton-jetty-1865",
@@ -460,8 +560,12 @@ VEWA.STOPS = [
     "text": "1865. At Busselton the timber trade builds a jetty, and the bay is so shallow that the jetty must keep growing, until it reaches about 1.8 kilometres, the longest timber-piled jetty in the southern hemisphere. Cyclone Alby tears at it on 4 April 1978, and fire takes about seventy metres in 1999, and both times the town builds it back.",
     "links": [
       {
-        "label": "Busselton Jetty",
+        "label": "Busselton Jetty (official site)",
         "url": "https://www.busseltonjetty.com.au/"
+      },
+      {
+        "label": "Jetty history timeline (Busselton Jetty)",
+        "url": "https://busseltonjetty.com.au/jetty-history/jetty-timeline/"
       }
     ]
   },
@@ -483,11 +587,11 @@ VEWA.STOPS = [
     "text": "1921 to the 1930s. At the Old Settlement on Bussell Highway, Margaret River, a mural unveiled in October 2021 remembers the group settlers who were sent to cut farms out of this country after the First World War. The mural is named here and is not shown.",
     "links": [
       {
-        "label": "Group Settlement Murals (WA Public Art Inventory)",
+        "label": "See the murals (WA Public Art Inventory)",
         "url": "https://www.wapublicartinventory.com/inventory/art-inventory-group-settlement-shakey"
       },
       {
-        "label": "A salute to hard times at Margaret River’s Old Settlement",
+        "label": "A salute to hard times at the Old Settlement (Augusta-Margaret River Times)",
         "url": "https://www.amrtimes.com.au/news/augusta-margaret-river-times/a-salute-to-hard-times-at-margaret-rivers-old-settlement-ng-b882010917z"
       }
     ]
@@ -508,7 +612,16 @@ VEWA.STOPS = [
     "approximate": true,
     "approxNote": "Location approximate (Bunbury, not a surveyed point on the tree).",
     "text": "After the Second World War the South West fills with new families from non-English-speaking countries. Bunbury remembers them with a manufactured tree on Cobblestone Drive, the Southwest Migrant Memorial, standing by a friendship garden and a labyrinth.",
-    "links": []
+    "links": [
+      {
+        "label": "Southwest Migrant Memorial (official site)",
+        "url": "https://southwestmigrantmemorial.org/"
+      },
+      {
+        "label": "The tree sculpture (WA Public Art Inventory)",
+        "url": "https://www.wapublicartinventory.com/inventory/tree-sculpture"
+      }
+    ]
   },
   {
     "id": "jetty-sculptures-2023",
@@ -528,8 +641,12 @@ VEWA.STOPS = [
     "text": "2023. Eight metres down at the end of the jetty, sculptures by Western Australian artists are set on the seabed, each one built to double as reef. The newest art in the South West hangs off the district’s oldest structure.",
     "links": [
       {
-        "label": "Busselton Jetty",
-        "url": "https://www.busseltonjetty.com.au/"
+        "label": "Underwater sculptures (Busselton Jetty)",
+        "url": "https://busseltonjetty.com.au/underwatersculptures/"
+      },
+      {
+        "label": "Underwater Sculpture Park (Busselton Jetty)",
+        "url": "https://busseltonjetty.com.au/attractions/underwater-sculpture-park/"
       }
     ]
   },
@@ -551,8 +668,12 @@ VEWA.STOPS = [
     "text": "In 2016 Amok Island painted the six stages of Banksia baxteri across three grain silos. The banksia grows only between Esperance and Albany. The silos are named here and are not shown.",
     "links": [
       {
-        "label": "PUBLIC Silo Trail",
-        "url": "https://www.publicsilotrail.com/"
+        "label": "See the silos (PUBLIC Silo Trail, Ravensthorpe)",
+        "url": "https://www.publicsilotrail.com/ravensthorpe/"
+      },
+      {
+        "label": "Photograph gallery (PUBLIC Silo Trail)",
+        "url": "https://www.publicsilotrail.com/gallery/"
       }
     ]
   },
@@ -579,16 +700,16 @@ VEWA.STOPS = [
     },
     "links": [
       {
+        "label": "Brig Amity (WA Museum)",
+        "url": "https://visit.museum.wa.gov.au/greatsouthern/brig-amity"
+      },
+      {
         "label": "The Brig Amity (Albany visitor guide)",
         "url": "https://www.albanywesternaustralia.com.au/areas/albany/brigamity"
       },
       {
-        "label": "Brig Amity, Western Australian Museum",
-        "url": "https://visit.museum.wa.gov.au/greatsouthern/brig-amity"
-      },
-      {
-        "label": "Lockyer’s journal (typed copy)",
-        "url": "https://library.dbca.wa.gov.au/static/FullTextFiles/208445.pdf"
+        "label": "Princess Royal Harbour, 1854 (National Library of Australia)",
+        "url": "https://nla.gov.au/nla.obj-134421926"
       }
     ]
   },
@@ -615,12 +736,16 @@ VEWA.STOPS = [
     },
     "links": [
       {
-        "label": "150th anniversary of raising of the British flag (Monument Australia)",
+        "label": "See the memorial stone (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/landscape/settlement/display/120403-150th-anniversary-of-raising-of-british-flag"
       },
       {
         "label": "Foundation Park (inHerit, place 26904)",
         "url": "https://inherit.dplh.wa.gov.au/public/inventory/details/a6319054-e64d-4849-a723-1f56f1b7a476"
+      },
+      {
+        "label": "Frederick Town, 7 February 1828 (State Library of NSW)",
+        "url": "https://archival.sl.nsw.gov.au/Details/archive/110334408"
       }
     ]
   },
@@ -642,7 +767,7 @@ VEWA.STOPS = [
     "text": "East along this same coast, at Esperance, a sculpture on the Esplanade remembers William, Edward, James and Andrew Dempster, and the years from 1863 when they took up this country.",
     "links": [
       {
-        "label": "William, Edward, James and Andrew Dempster (Monument Australia)",
+        "label": "See the sculpture (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/people/settlement/display/60450-william%2C-edward%2C-james-and-andrew-dempster"
       }
     ]
@@ -670,8 +795,16 @@ VEWA.STOPS = [
     },
     "links": [
       {
-        "label": "Desert Mounted Corps Memorial (inHerit)",
+        "label": "See the memorial (Monument Australia)",
+        "url": "https://www.monumentaustralia.org/themes/conflict/ww1/display/60012-desert-mounted-corps-memorial"
+      },
+      {
+        "label": "Heritage record (inHerit)",
         "url": "https://inherit.dplh.wa.gov.au/Public/Inventory/Details/0ff3c78d-446e-44dd-89d2-45dd81a698cd"
+      },
+      {
+        "label": "The first convoy at King George Sound (Australian National Maritime Museum)",
+        "url": "https://collections.sea.museum/objects/45210/transports-with-first-australian-and-new-zealand-expeditiona"
       }
     ]
   },
@@ -691,7 +824,20 @@ VEWA.STOPS = [
     "approximate": true,
     "approxNote": "The pin is at the lookout on OpenStreetMap.",
     "text": "25 April 1930. Padre Arthur Ernest White holds a requiem for the battle dead, then leads his congregation up Mount Clarence and has a wreath cast into King George Sound. Albany holds that this was the first dawn service in Australia, and the town has kept a dawn service at the memorial ever since.",
-    "links": []
+    "links": [
+      {
+        "label": "Padre White Lookout (Tourism Western Australia)",
+        "url": "https://www.westernaustralia.com/au/attraction/padre-white-lookout/56b26bd0d5f1565045dada7d"
+      },
+      {
+        "label": "Albany Heritage Park (National Anzac Centre)",
+        "url": "https://www.nationalanzaccentre.com.au/albany-heritage-park"
+      },
+      {
+        "label": "Anzac sites and history (Visit Albany)",
+        "url": "https://www.amazingalbany.com.au/experience/seedo/anzac-sites-and-history.aspx"
+      }
+    ]
   },
   {
     "id": "anzac-centre-2014",
@@ -713,6 +859,10 @@ VEWA.STOPS = [
       {
         "label": "National Anzac Centre",
         "url": "https://www.nationalanzaccentre.com.au/"
+      },
+      {
+        "label": "Anzac sites and history (Visit Albany)",
+        "url": "https://www.amazingalbany.com.au/experience/seedo/anzac-sites-and-history.aspx"
       }
     ]
   },
@@ -734,8 +884,12 @@ VEWA.STOPS = [
     "text": "2018. The port silos take the ruby seadragon, painted by The Yok and Sheryo: a creature of these waters that science had only named in 2015. The silos are named here and are not shown.",
     "links": [
       {
-        "label": "PUBLIC Silo Trail",
-        "url": "https://www.publicsilotrail.com/"
+        "label": "See the silos (PUBLIC Silo Trail, Albany)",
+        "url": "https://www.publicsilotrail.com/albany/"
+      },
+      {
+        "label": "Photograph gallery (PUBLIC Silo Trail)",
+        "url": "https://www.publicsilotrail.com/gallery/"
       }
     ]
   },
@@ -757,7 +911,7 @@ VEWA.STOPS = [
     "text": "After the Second World War, new arrivals came through this harbour too, and Albany later set their names on Welcome Walls.",
     "links": [
       {
-        "label": "Welcome Walls, Western Australian Museum",
+        "label": "Welcome Walls (WA Museum)",
         "url": "https://visit.museum.wa.gov.au/maritime/welcome-walls"
       }
     ]
@@ -780,7 +934,7 @@ VEWA.STOPS = [
     "text": "1830 to 1831. At York, not far from Northam, a plaque on the Spencers Brook–York Road marks the first sighting of the Avon Valley by Europeans. It was placed on 7 August 2000. In this book it stands at 1830.",
     "links": [
       {
-        "label": "First sighting of Avon Valley by Europeans (Monument Australia)",
+        "label": "See the plaque (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/landscape/exploration/display/61282-first-sighting-of-avon-valley-by-europeans"
       }
     ]
@@ -803,7 +957,7 @@ VEWA.STOPS = [
     "text": "From the early 1900s the scrub came down and the wheat went in. At Merredin a bronze horse, unveiled on 10 November 2001, stands in Pioneer Park for those years of horses, railways and wheat.",
     "links": [
       {
-        "label": "Bronze Horse At Work (Monument Australia)",
+        "label": "See the bronze horse (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/culture/animals/display/98983-bronze-horse-at-work-"
       }
     ]
@@ -849,12 +1003,12 @@ VEWA.STOPS = [
     "text": "March 2015. At Northam, two street artists, Hense and Phlegm, paint eight working silos. It is the first painted silo in Australia. The silos are named here and are not shown.",
     "links": [
       {
-        "label": "Northam (PUBLIC Silo Trail)",
+        "label": "See the silos (PUBLIC Silo Trail, Northam)",
         "url": "https://www.publicsilotrail.com/northam"
       },
       {
-        "label": "PUBLIC Silo Trail",
-        "url": "https://www.publicsilotrail.com/"
+        "label": "Photograph gallery (PUBLIC Silo Trail)",
+        "url": "https://www.publicsilotrail.com/gallery/"
       }
     ]
   },
@@ -876,8 +1030,12 @@ VEWA.STOPS = [
     "text": "In 2017 Kyle Hughes-Odgers painted four of Merredin’s towers with the century itself: plant growth, a woman carrying the town’s buildings, a man carrying its granite outcrops and salt pans. The silos are named here and are not shown.",
     "links": [
       {
-        "label": "PUBLIC Silo Trail",
-        "url": "https://www.publicsilotrail.com/"
+        "label": "See the silos (PUBLIC Silo Trail, Merredin)",
+        "url": "https://www.publicsilotrail.com/merredin/"
+      },
+      {
+        "label": "Photograph gallery (PUBLIC Silo Trail)",
+        "url": "https://www.publicsilotrail.com/gallery/"
       }
     ]
   },
@@ -899,8 +1057,12 @@ VEWA.STOPS = [
     "text": "At Newdegate in 2018 Brenton See painted the country as it was before the clearing: a malleefowl, a red-tailed phascogale, a tree frog, a bearded dragon, each one at the height of a ten-storey building. The silos are named here and are not shown.",
     "links": [
       {
-        "label": "PUBLIC Silo Trail",
-        "url": "https://www.publicsilotrail.com/"
+        "label": "See the silos (PUBLIC Silo Trail, Newdegate)",
+        "url": "https://www.publicsilotrail.com/newdegate/"
+      },
+      {
+        "label": "Photograph gallery (PUBLIC Silo Trail)",
+        "url": "https://www.publicsilotrail.com/gallery/"
       }
     ]
   },
@@ -922,8 +1084,12 @@ VEWA.STOPS = [
     "text": "At Pingrup in August 2018 the artist Evoca1 paints the farming town back to itself: the jockey, a farmer carrying a merino lamb, and a kelpie standing on a tractor. By September 2018 the PUBLIC Silo Trail is complete. The silos are named here and are not shown.",
     "links": [
       {
-        "label": "PUBLIC Silo Trail",
-        "url": "https://www.publicsilotrail.com/"
+        "label": "See the silos (PUBLIC Silo Trail, Pingrup)",
+        "url": "https://www.publicsilotrail.com/pingrup/"
+      },
+      {
+        "label": "Photograph gallery (PUBLIC Silo Trail)",
+        "url": "https://www.publicsilotrail.com/gallery/"
       }
     ]
   },
@@ -945,7 +1111,7 @@ VEWA.STOPS = [
     "text": "June 1893. Paddy Hannan finds gold at the foot of Mount Charlotte, and the Golden Mile that follows is called the richest square mile of gold country on earth. Kalgoorlie becomes, for a time, the second town of Western Australia. Hannan’s statue keeps his place in Hannan Street.",
     "links": [
       {
-        "label": "Paddy Hannan (Monument Australia)",
+        "label": "See the statue (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/people/industry/display/60641-paddy-hannan"
       }
     ]
@@ -962,7 +1128,7 @@ VEWA.STOPS = [
     "place": "Kalgoorlie (the pipeline’s end)",
     "remembers": "1896 to 1903",
     "lat": -30.7462,
-    "lon": 121.4760,
+    "lon": 121.476,
     "approximate": true,
     "approxNote": "Location approximate (the gold town the water reached, not a valve or a pipe).",
     "text": "The gold could not be worked without water. C. Y. O’Connor’s pipeline, about 530 kilometres of pipe from Mundaring, reached the town in 1903, and the Golden Mile drank. The event is told here.",
@@ -971,7 +1137,20 @@ VEWA.STOPS = [
       "caption": "A pipe train for the Goldfields Water Supply Scheme, about 1902.",
       "credit": "State Library of Western Australia, b2268787 (via Wikimedia Commons). Public domain."
     },
-    "links": []
+    "links": [
+      {
+        "label": "Pipe train photograph, about 1902 (State Library of Western Australia)",
+        "url": "https://purl.slwa.wa.gov.au/slwa_b2268787_1"
+      },
+      {
+        "label": "Goldfields Water Supply Scheme (inHerit)",
+        "url": "https://inherit.dplh.wa.gov.au/public/inventory/details/df58737d-6a99-419b-9778-db200d1d2e98"
+      },
+      {
+        "label": "National Heritage listing (DCCEEW)",
+        "url": "https://www.dcceew.gov.au/parks-heritage/heritage/places/national/goldfields"
+      }
+    ]
   },
   {
     "id": "lake-ballard-2003",
@@ -991,8 +1170,16 @@ VEWA.STOPS = [
     "text": "2003. On Lake Ballard stand fifty-one figures of steel. Antony Gormley asked the town of Menzies to be scanned, and a Perth foundry cast the results in stainless steel. The work is called Inside Australia. This map does not show the figures.",
     "links": [
       {
-        "label": "Lake Ballard",
-        "url": "https://www.lakeballard.com/"
+        "label": "Lake Ballard (official site)",
+        "url": "https://lakeballard.com.au/"
+      },
+      {
+        "label": "Lake Ballard (Shire of Menzies)",
+        "url": "https://www.menzies.wa.gov.au/lake-ballard.aspx"
+      },
+      {
+        "label": "Inside Australia (Antony Gormley)",
+        "url": "https://www.antonygormley.com/works/exhibitions/inside-australia-lake-ballard"
       }
     ]
   },
@@ -1014,7 +1201,7 @@ VEWA.STOPS = [
     "text": "The 1850s and 1860s. At Mahomet’s Flats, a mural by Phil Doncon, painted in 2020, remembers those early years of the town. This book has not yet seen what the mural shows, and until it has been seen the wall is named, not described, and is not shown.",
     "links": [
       {
-        "label": "Public art walk trail brochure (City of Greater Geraldton Art Gallery)",
+        "label": "Public art walk brochure (City of Greater Geraldton Art Gallery)",
         "url": "https://artgallery.cgg.wa.gov.au/profiles/artgallery/assets/clientdata/public_art_walk_trail_map_brochure_2026.pdf"
       }
     ]
@@ -1035,7 +1222,20 @@ VEWA.STOPS = [
     "approximate": true,
     "approxNote": "Location approximate (the jetty, not one remaining pile).",
     "text": "The jetty was built in 1897 and 1898 to ship the Gascoyne’s wool and cattle. The state ships stopped calling in 1966. Cyclone Seroja tore its seaward end in 2021, and the town is saving it again. A lifeboat from the Kormoran later rests at the jetty museum.",
-    "links": []
+    "links": [
+      {
+        "label": "Heritage record, One Mile Jetty (inHerit)",
+        "url": "https://inherit.dplh.wa.gov.au/Public/Inventory/Details/14afa778-fd07-46a4-a643-fb78c9fe5ed4"
+      },
+      {
+        "label": "Photograph of the jetty and heritage precinct (State Library of Western Australia)",
+        "url": "https://purl.slwa.wa.gov.au/slwa_b6655542_2"
+      },
+      {
+        "label": "One Mile Jetty Precinct",
+        "url": "https://onemilejettyprecinct.com.au/"
+      }
+    ]
   },
   {
     "id": "sydney-memorial-1941",
@@ -1060,12 +1260,16 @@ VEWA.STOPS = [
     },
     "links": [
       {
-        "label": "HMAS Sydney II Memorial (Monument Australia)",
+        "label": "See the memorial (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/conflict/ww2/display/60487-hmas-sydney-ii-memorial"
       },
       {
         "label": "HMAS Sydney II Memorial, Geraldton",
         "url": "https://www.hmassydneymemorialgeraldton.com.au/"
+      },
+      {
+        "label": "HMAS Sydney (II), about 1940 (Australian War Memorial)",
+        "url": "https://www.awm.gov.au/collection/301473"
       }
     ]
   },
@@ -1091,7 +1295,7 @@ VEWA.STOPS = [
         "url": "https://www.carnarvonmuseum.org.au/"
       },
       {
-        "label": "Carnarvon Space and Technology Museum (visitor centre)",
+        "label": "The museum (Carnarvon visitor centre)",
         "url": "https://www.carnarvon.org.au/about-the-region/history-and-culture/carnarvon-space-and-technology-museum.aspx"
       }
     ]
@@ -1119,8 +1323,12 @@ VEWA.STOPS = [
     },
     "links": [
       {
-        "label": "William Shakespeare Hall (Monument Australia)",
+        "label": "See the memorial screen (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/people/settlement/display/107342-william-shakespeare-hall"
+      },
+      {
+        "label": "Cossack and Butchers Inlet, about 1900 (H.M. Wilson Archives)",
+        "url": "https://hmwilson.archives.org.au/items/136.html"
       }
     ]
   },
@@ -1142,7 +1350,7 @@ VEWA.STOPS = [
     "text": "Red Dog dies on 21 November 1979. The statue went up soon after, at the entrance to Dampier: a life-size red dog on a plinth, sculpted by Meri Forrest and paid for by subscription, its plaque reading that it was erected by the many friends made during his travels. The era that built the Pilbara’s modern towns has many monuments of iron and concrete. Its portrait is a kelpie.",
     "links": [
       {
-        "label": "Red Dog (Monument Australia)",
+        "label": "See the statue (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/culture/animals/display/60364-red-dog"
       },
       {
@@ -1170,7 +1378,7 @@ VEWA.STOPS = [
     "warning": "The next stop in the book, though not marked on this map, includes the kidnapping of Aboriginal women, who were forced to dive, and people who drowned. The book tells it briefly, as the memorials themselves name it.",
     "links": [
       {
-        "label": "Hard Hat Diver (Monument Australia)",
+        "label": "See the sculpture (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/technology/industry/display/60165-hard-hat-diver"
       }
     ]
@@ -1193,7 +1401,7 @@ VEWA.STOPS = [
     "text": "1885 and after, at Halls Creek, the gold and cattle years of this inland are remembered by a statue of Russian Jack, unveiled on 11 August 1979.",
     "links": [
       {
-        "label": "Russian Jack (Monument Australia)",
+        "label": "See the statue (Monument Australia)",
         "url": "https://www.monumentaustralia.org/themes/people/settlement/display/60572-russian-jack"
       }
     ]
