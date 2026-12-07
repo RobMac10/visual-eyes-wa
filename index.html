@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Visual Eyes WA</title>
-  <meta name="description" content="A trail of public art across Western Australia, 1826–2026. The Big Picture from Local Stories.">
+  <meta name="description" content="Visual Eyes WA: Breaking Historical Bounds. The Big Picture from Local Stories.">
   <style>
-    :root { --navy:#1f3864; --ink:#1f2f45; --cream:#fbf8f2; }
+    :root { --navy:#1f3864; --ink:#1f2f45; --cream:#fbf8f2; --muted:#5c4a32; }
     html, body { margin:0; background:var(--cream); color:var(--ink);
       font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif; }
     main { max-width: 34rem; margin: 0 auto; padding: 2.4rem 1.2rem; }
     p.kicker { margin:0; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase;
       font-weight:700; color:var(--navy); }
     h1 { font-family: Georgia, "Times New Roman", serif; font-weight:600; font-size:1.8rem;
-      margin:0.35rem 0 0.8rem; line-height:1.25; }
+      margin:0.35rem 0 0.35rem; line-height:1.25; }
+    p.sub { margin:0 0 1rem; font-family: Georgia, "Times New Roman", serif; font-size:1.1rem; color:var(--muted); }
     p { line-height:1.5; }
     a.btn { display:inline-block; margin-top:0.8rem; padding:0.85rem 1.2rem; min-height:44px;
       background:var(--navy); color:#fff; text-decoration:none; font-weight:700; border-radius:8px; }
@@ -24,11 +25,23 @@
 </head>
 <body>
   <main>
-    <p class="kicker">Visual Eyes WA</p>
-    <h1>The Big Picture from Local Stories</h1>
-    <p>A trail of public art across Western Australia, 1826–2026. Open the map to move from chapter to chapter.</p>
-    <p><a class="btn" href="map/">Open the trail map</a></p>
+    <p class="kicker" id="kicker">Visual Eyes WA</p>
+    <h1 id="title">Visual Eyes WA: Breaking Historical Bounds</h1>
+    <p class="sub" id="subtitle">The Big Picture from Local Stories</p>
+    <p>A walk of the bounds through place and time. Nine regions, and the years you can step into. The map shows the places. It is not a route.</p>
+    <p><a class="btn" href="map/">Open the map</a></p>
     <footer>Search engines are asked not to index this page.</footer>
   </main>
+  <script src="map/js/config.js?v=20261207f"></script>
+  <script>
+    (function () {
+      var c = window.VEWA_CONFIG;
+      if (!c) return;
+      document.title = c.titleShort || c.title;
+      document.getElementById("kicker").textContent = c.titleShort || "Visual Eyes WA";
+      document.getElementById("title").textContent = c.title;
+      document.getElementById("subtitle").textContent = c.subtitle;
+    })();
+  </script>
 </body>
 </html>

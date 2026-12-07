@@ -1,12 +1,45 @@
-Image credits for the Visual Eyes WA trail map
+Image credits for the Visual Eyes WA companion map
 
-amity-replica.jpg
-  The full-size copy of the Amity, beside the harbour in Albany.
-  Photograph: DaHuzyBru, January 2025. Wikimedia Commons, CC BY-SA 4.0.
-  Source: https://commons.wikimedia.org/wiki/File:Replica_of_the_Brig_Amity,_Albany,_January_2025_01.jpg
-  Licence: https://creativecommons.org/licenses/by-sa/4.0/
+All pictures below are public domain, or have no known copyright restrictions.
+None is a photograph of a mural, a silo, or other 2D modern artwork.
+None is AI-made. No image of identifiable Aboriginal people is used.
+
+pinjarra-bridge-c1900.jpg
+  The bridge over the Murray at Pinjarra, photographed about 1900 to 1910.
+  State Library of Western Australia, 009860P (via Wikimedia Commons). Public domain.
+
+collie-moira-mine-c1910.jpg
+  A locomotive and coal trucks at the Moira coal mine, Collie, about 1910.
+  E. Woodland Collection, via Wikimedia Commons. Public domain.
+
+wellington-mill-c1900.jpg
+  Wellington Mill, about 1900, in the timber country of the South West.
+  Greenham and Evans. State Library of Western Australia, b2018186 (via Wikimedia Commons). Public domain.
+
+cooper-harbour-1854.jpg
+  Princess Royal Harbour, 1854, watercolour.
+  Duncan Cooper. National Library of Australia, nla.pic-an2686136 (via Wikimedia Commons). Public domain.
 
 nind-1828.jpg
   Frederick Town on 7 February 1828, a watercolour attributed to Isaac Scott Nind.
   State Library of New South Wales, V5B/Alba/2. Public domain.
-  The image used here is the same crop used on the chapter 2 eye page (cropped on the right, mount removed).
+  The same crop used on the chapter’s eye page (cropped on the right, mount removed).
+
+convoy-kgs-1914.jpg
+  The first convoy at anchor in King George Sound, 31 October 1914, the day before it sailed.
+  Australian National Maritime Museum on The Commons. No known copyright restrictions.
+
+pipe-train-1902.jpg
+  A pipe train for the Goldfields Water Supply Scheme, about 1902.
+  State Library of Western Australia, b2268787 (via Wikimedia Commons). Public domain.
+
+hmas-sydney-ii-c1940.jpg
+  HMAS Sydney (II), about 1940.
+  Australian War Memorial, 301473 (via Wikimedia Commons). Public domain.
+
+cossack-inlet-c1900.jpg
+  Cossack and Butchers Inlet, about 1900.
+  H.M. Wilson Archives, item 136 (via Wikimedia Commons). Public domain.
+  A landscape of the inlet and settlement, with no identifiable people.
+
+Not used: a 1908 street photograph of Cossack (different image); the CC BY-SA photograph of the Amity replica (the book’s v3 eye for 1826 is the Cooper watercolour); no Wheatbelt or Kimberley eye has been sourced yet.

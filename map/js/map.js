@@ -1,78 +1,145 @@
 (function () {
   "use strict";
 
-  var POINTS = VEWA.POINTS;
-  var PARTS = VEWA.PARTS;
-  var byId = {};
-  POINTS.forEach(function (p) { byId[p.id] = p; });
+  var CFG = window.VEWA_CONFIG || {};
+  var REGIONS = VEWA.REGIONS;
+  var STOPS = VEWA.STOPS.slice();
+  var regionById = {};
+  REGIONS.forEach(function (r) { regionById[r.id] = r; });
 
-  var map, trailLine, markers = {};
+  // Book order: her region order, then the date of the event.
+  var regionOrder = {};
+  REGIONS.forEach(function (r, i) { regionOrder[r.id] = i; });
+  STOPS.sort(function (a, b) {
+    var ra = regionOrder[a.region] - regionOrder[b.region];
+    if (ra !== 0) return ra;
+    return (a.yearSort || 0) - (b.yearSort || 0);
+  });
+
+  var byId = {};
+  STOPS.forEach(function (s) { byId[s.id] = s; });
+
+  var map, markers = {};
   var currentId = null;
-  var trailOn = true;
 
   var el = {
     map: document.getElementById("map"),
     sidebar: document.getElementById("sidebar"),
     list: document.getElementById("chapter-list"),
     btnChapters: document.getElementById("btn-chapters"),
-    toggleTrail: document.getElementById("toggle-trail"),
+    btnFit: document.getElementById("btn-fit"),
+    btnCloseList: document.getElementById("btn-close-list"),
     panel: document.getElementById("panel"),
-    panelInner: document.getElementById("panel-body"),
+    panelBody: document.getElementById("panel-body"),
     panelTitle: document.getElementById("panel-title"),
     panelKicker: document.getElementById("panel-kicker"),
     btnClose: document.getElementById("btn-close"),
     btnPrev: document.getElementById("btn-prev"),
     btnNext: document.getElementById("btn-next"),
-    scrim: document.getElementById("scrim")
+    scrim: document.getElementById("scrim"),
+    lightbox: document.getElementById("lightbox"),
+    lightboxFigure: document.getElementById("lightbox-figure"),
+    btnLightboxClose: document.getElementById("btn-lightbox-close"),
+    brandKicker: document.getElementById("brand-kicker"),
+    brandTitle: document.getElementById("brand-title")
   };
 
-  function iconFor(p, active) {
-    var extra = p.marker.length > 2 ? " wide" : "";
-    var kind = p.approximate ? "approx" : "exact";
+  function applyTitle() {
+    var shortName = CFG.titleShort || "Visual Eyes WA";
+    var sub = CFG.subtitle || "The Big Picture from Local Stories";
+    document.title = shortName;
+    if (el.brandKicker) el.brandKicker.textContent = shortName;
+    if (el.brandTitle) el.brandTitle.textContent = sub;
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function escapeAttr(s) { return escapeHtml(s); }
+
+  function pinLabel(s) {
+    var y = String(s.year || "");
+    if (/^\d{4}$/.test(y)) return y;
+    var range = y.match(/^(\d{4})\s*[–-]/);
+    if (range) return range[1];
+    var shorts = {
+      "The union years": "Unions",
+      "The mines": "Mines",
+      "The sailing years": "Wrecks",
+      "The wheat century": "Wheat",
+      "The 1990s": "1990s",
+      "After 1945": "1945+",
+      "Deep Time": "Deep Time",
+      "Before the clearing": "Before",
+      "1850s–1860s": "1850s",
+      "1860s": "1860s"
+    };
+    if (shorts[y]) return shorts[y];
+    return "•";
+  }
+
+  function iconFor(s, active) {
+    var label = pinLabel(s);
+    var wide = label.length > 4;
+    var kind = s.approximate ? "approx" : "exact";
     var act = active ? " active" : "";
+    var w = wide ? Math.max(36, 8 + label.length * 7) : 34;
     return L.divIcon({
       className: "pin-wrap",
-      html: '<div class="pin ' + kind + extra + act + '">' + p.marker + "</div>",
-      iconSize: [p.marker.length > 2 ? 36 : 32, 32],
-      iconAnchor: [p.marker.length > 2 ? 18 : 16, 16],
-      popupAnchor: [0, -16]
+      html: '<div class="pin ' + s.region + " " + kind + act + '">' + escapeHtml(label) + "</div>",
+      iconSize: [w, 28],
+      iconAnchor: [w / 2, 14],
+      popupAnchor: [0, -14]
     });
   }
 
-  function zoomFor(p) {
-    // Clusters need a closer look; isolated towns can sit a bit further out.
-    if (["1", "2", "19", "3", "8", "17", "24", "14", "14b"].indexOf(p.id) !== -1) return 15;
-    return 14;
-  }
-
   function padding() {
-    var left = 0, right = 0, bottom = 0, top = 0;
+    var left = 24, right = 24, bottom = 24, top = 24;
+    if (el.sidebar.classList.contains("open") && window.matchMedia("(min-width: 1100px)").matches) {
+      left += el.sidebar.getBoundingClientRect().width;
+    }
     if (el.panel.classList.contains("open")) {
       var box = el.panel.getBoundingClientRect();
-      if (window.matchMedia("(min-width: 900px)").matches) right = box.width;
-      else bottom = box.height;
+      if (window.matchMedia("(min-width: 900px)").matches) right += box.width + 16;
+      else bottom += box.height;
     }
     return { paddingTopLeft: [left, top], paddingBottomRight: [right, bottom] };
   }
 
-  function flyTo(p) {
+  function flyTo(s) {
     map.invalidateSize();
-    var z = zoomFor(p);
-    var b = L.latLngBounds([[p.lat, p.lon], [p.lat, p.lon]]);
+    var z = 14;
+    var b = L.latLngBounds([[s.lat, s.lon], [s.lat, s.lon]]);
     map.flyToBounds(b, Object.assign({ maxZoom: z, duration: 0.85, animate: true }, padding()));
   }
 
-  function fitTrail(animate) {
+  function fitAll(animate) {
     map.invalidateSize();
-    var bounds = L.latLngBounds(POINTS.map(function (p) { return [p.lat, p.lon]; }));
-    map.fitBounds(bounds, { padding: [28, 28], maxZoom: 6.5, animate: !!animate });
+    var bounds = L.latLngBounds(STOPS.map(function (s) { return [s.lat, s.lon]; }));
+    map.fitBounds(bounds, Object.assign({
+      maxZoom: 6.25,
+      animate: !!animate,
+      duration: 0.7
+    }, padding()));
+  }
+
+  function fitRegion(rid) {
+    var group = STOPS.filter(function (s) { return s.region === rid; });
+    if (!group.length) return;
+    map.invalidateSize();
+    var bounds = L.latLngBounds(group.map(function (s) { return [s.lat, s.lon]; }));
+    map.flyToBounds(bounds, Object.assign({ maxZoom: 11, duration: 0.8, animate: true }, padding()));
   }
 
   function setActiveMarker(id) {
-    POINTS.forEach(function (p) {
-      if (markers[p.id]) markers[p.id].setIcon(iconFor(p, p.id === id));
+    STOPS.forEach(function (s) {
+      if (markers[s.id]) markers[s.id].setIcon(iconFor(s, s.id === id));
     });
-    Array.prototype.forEach.call(el.list.querySelectorAll("button[data-id]"), function (btn) {
+    Array.prototype.forEach.call(el.list.querySelectorAll("button.stop-btn"), function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-id") === id);
     });
   }
@@ -82,98 +149,129 @@
     el.panel.classList.remove("open");
     el.panel.setAttribute("hidden", "hidden");
     setActiveMarker(null);
-    el.btnClose.blur();
-  }
-
-  function openPanel(id, fly) {
-    var p = byId[id];
-    if (!p) return;
-    currentId = id;
-    setActiveMarker(id);
-
-    el.panelKicker.textContent = p.id === "14b" ? "Chapter 14, second stop" : "Chapter " + p.chapter;
-    el.panelTitle.textContent = p.title;
-
-    var html = "";
-    if (p.image) {
-      html += "<figure><img src=\"" + p.image.src + "\" alt=\"" + escapeAttr(p.image.caption) + "\">";
-      html += "<figcaption>" + escapeHtml(p.image.caption);
-      html += "<span class=\"credit\">" + escapeHtml(p.image.credit) + "</span></figcaption></figure>";
-    }
-    html += "<div class=\"facts\">";
-    html += row("Artwork", p.art);
-    html += row("Maker", p.maker);
-    html += row("Place", p.place);
-    html += row("Artwork made", p.made);
-    html += row("History it remembers", p.years);
-    html += "</div>";
-    if (p.approximate) {
-      html += "<p class=\"approx-flag\">Location approximate</p>";
-      if (p.approxNote) html += "<p class=\"approx-note\">" + escapeHtml(p.approxNote) + "</p>";
-    }
-    if (p.sameChapter) {
-      html += "<p class=\"same-note\">" + escapeHtml(p.sameChapter) + "</p>";
-    }
-    if (p.links && p.links.length) {
-      html += "<div class=\"links\"><h3>For the companion app</h3>";
-      p.links.forEach(function (link) {
-        html += "<a class=\"link-btn\" href=\"" + escapeAttr(link.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + escapeHtml(link.label) + "</a>";
-      });
-      html += "</div>";
-    }
-    el.panelInner.innerHTML = html;
-
-    var idx = indexOf(id);
-    el.btnPrev.disabled = idx <= 0;
-    el.btnNext.disabled = idx >= POINTS.length - 1;
-
-    el.panel.removeAttribute("hidden");
-    el.panel.classList.add("open");
-    if (fly !== false) {
-      requestAnimationFrame(function () { requestAnimationFrame(function () { flyTo(p); }); });
-    }
-
-    var btn = el.list.querySelector('button[data-id="' + id + '"]');
-    if (btn) btn.scrollIntoView({ block: "nearest" });
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
   }
 
   function row(label, value) {
-    return "<div><span class=\"label\">" + escapeHtml(label) + "</span><span>" + escapeHtml(value) + "</span></div>";
+    if (!value) return "";
+    return '<div class="row"><dt>' + escapeHtml(label) + "</dt><dd>" + escapeHtml(value) + "</dd></div>";
   }
 
-  function indexOf(id) {
-    for (var i = 0; i < POINTS.length; i++) if (POINTS[i].id === id) return i;
-    return -1;
+  function openLightbox(img) {
+    el.lightboxFigure.innerHTML =
+      '<img src="' + escapeAttr(img.src) + '" alt="' + escapeAttr(img.caption) + '">' +
+      "<figcaption>" + escapeHtml(img.caption) +
+      '<span class="credit">' + escapeHtml(img.credit) + "</span></figcaption>";
+    el.lightbox.removeAttribute("hidden");
+    el.btnLightboxClose.focus();
   }
 
-  function escapeHtml(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function closeLightbox() {
+    el.lightbox.setAttribute("hidden", "hidden");
+    el.lightboxFigure.innerHTML = "";
   }
-  function escapeAttr(s) { return escapeHtml(s); }
+
+  function openPanel(id, doFly) {
+    var s = byId[id];
+    if (!s) return;
+    currentId = id;
+    setActiveMarker(id);
+
+    var region = regionById[s.region];
+    el.panelKicker.textContent = "Step into " + s.year;
+    el.panelTitle.textContent = s.title;
+
+    var html = "";
+    if (region) {
+      html += '<p class="kicker-ch" style="margin:0 0 0.35rem">' +
+        escapeHtml(region.n + " · " + region.title) + "</p>";
+    }
+    if (s.image) {
+      html += '<figure><img src="' + escapeAttr(s.image.src) + "?v=" + escapeAttr(CFG.version || "") +
+        '" alt="' + escapeAttr(s.image.caption) + '" data-full="1">';
+      html += "<figcaption>" + escapeHtml(s.image.caption);
+      html += '<span class="credit">' + escapeHtml(s.image.credit) + "</span></figcaption></figure>";
+    } else if (s.art && /mural|silo|silos/i.test(s.art + " " + s.title)) {
+      html += '<p class="no-art-photo">The artwork is named here and is not shown. Follow the official link if you want to see it.</p>';
+    }
+    html += '<p>' + escapeHtml(s.text) + "</p>";
+    if (s.warning) {
+      html += '<p class="warning">' + escapeHtml(s.warning) + "</p>";
+    }
+    html += '<div class="facts">';
+    html += row("Artwork", s.art);
+    html += row("Maker", s.maker);
+    html += row("Place", s.place);
+    html += row("Made", s.made);
+    html += row("The year it remembers", s.remembers);
+    html += "</div>";
+    if (s.approximate) {
+      html += '<p class="approx-flag">Location approximate</p>';
+      if (s.approxNote) html += '<p class="approx-note">' + escapeHtml(s.approxNote) + "</p>";
+    }
+    if (s.links && s.links.length) {
+      html += '<div class="links"><h3>See the official page</h3>';
+      s.links.forEach(function (link) {
+        html += '<a class="link-btn" href="' + escapeAttr(link.url) +
+          '" target="_blank" rel="noopener noreferrer">' + escapeHtml(link.label) + "</a>";
+      });
+      html += "</div>";
+    }
+
+    el.panelBody.innerHTML = html;
+    el.panel.removeAttribute("hidden");
+    el.panel.classList.add("open");
+
+    var img = el.panelBody.querySelector("img[data-full]");
+    if (img) {
+      img.addEventListener("click", function () { openLightbox(s.image); });
+    }
+
+    var idx = STOPS.indexOf(s);
+    el.btnPrev.disabled = idx <= 0;
+    el.btnNext.disabled = idx >= STOPS.length - 1;
+
+    if (history.replaceState) history.replaceState(null, "", "#" + encodeURIComponent(s.id));
+    if (doFly !== false) flyTo(s);
+  }
 
   function buildList() {
-    var html = "";
-    PARTS.forEach(function (part) {
-      html += "<p class=\"part-label\">" + escapeHtml(part.title) + "</p>";
-      part.ids.forEach(function (id) {
-        var p = byId[id];
-        var kind = p.approximate ? "" : " exact";
-        html += "<button type=\"button\" data-id=\"" + p.id + "\">";
-        html += "<span class=\"num" + kind + "\">" + escapeHtml(p.marker) + "</span>";
-        html += "<span class=\"ch-text\"><strong>" + escapeHtml(p.listTitle) + "</strong>";
-        html += "<span>" + escapeHtml(p.place) + "</span></span></button>";
+    el.list.innerHTML = "";
+    REGIONS.forEach(function (r) {
+      var block = document.createElement("div");
+      block.className = "region-block";
+      block.id = "region-" + r.id;
+
+      var head = document.createElement("button");
+      head.type = "button";
+      head.className = "region-head";
+      head.setAttribute("data-region", r.id);
+      head.innerHTML = '<span class="num">' + r.n + "</span><span><h3>" +
+        escapeHtml(r.title) + '</h3><span class="place">' + escapeHtml(r.place) +
+        "</span></span>";
+      head.addEventListener("click", function () { fitRegion(r.id); });
+      block.appendChild(head);
+
+      var intro = document.createElement("p");
+      intro.className = "region-intro";
+      intro.textContent = r.intro;
+      block.appendChild(intro);
+
+      STOPS.filter(function (s) { return s.region === r.id; }).forEach(function (s) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stop-btn";
+        btn.setAttribute("data-id", s.id);
+        btn.innerHTML = '<span class="yr">' + escapeHtml(s.year) + '</span><span class="nm">' +
+          escapeHtml(s.title) + "</span>";
+        btn.addEventListener("click", function () {
+          openPanel(s.id, true);
+          closeSidebar();
+        });
+        block.appendChild(btn);
       });
-    });
-    el.list.innerHTML = html;
-    el.list.addEventListener("click", function (ev) {
-      var btn = ev.target.closest("button[data-id]");
-      if (!btn) return;
-      openPanel(btn.getAttribute("data-id"), true);
-      if (window.matchMedia("(max-width: 1099px)").matches) closeSidebar();
+
+      el.list.appendChild(block);
     });
   }
 
@@ -181,112 +279,94 @@
     el.sidebar.classList.add("open");
     el.sidebar.removeAttribute("hidden");
     el.btnChapters.setAttribute("aria-expanded", "true");
-    document.body.classList.add("list-open");
-    if (window.matchMedia("(max-width: 1099px)").matches) el.scrim.classList.add("on");
-    requestAnimationFrame(function () { if (map) map.invalidateSize(); });
+    if (!window.matchMedia("(min-width: 1100px)").matches) {
+      el.scrim.classList.add("on");
+      el.scrim.removeAttribute("hidden");
+    }
   }
   function closeSidebar() {
     el.sidebar.classList.remove("open");
     el.btnChapters.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("list-open");
     el.scrim.classList.remove("on");
-    requestAnimationFrame(function () { if (map) map.invalidateSize(); });
   }
-  function toggleSidebar() {
+
+  function initMap() {
+    map = L.map("map", {
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      minZoom: 4.5,
+      maxZoom: 18,
+      attributionControl: true
+    });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    }).addTo(map);
+
+    STOPS.forEach(function (s) {
+      var m = L.marker([s.lat, s.lon], {
+        icon: iconFor(s, false),
+        title: s.year + " · " + s.title,
+        riseOnHover: true,
+        keyboard: true
+      });
+      m.on("click", function () { openPanel(s.id, true); });
+      m.addTo(map);
+      markers[s.id] = m;
+    });
+
+    fitAll(false);
+  }
+
+  function onHash() {
+    var hash = location.hash.replace(/^#/, "");
+    if (hash && byId[decodeURIComponent(hash)]) {
+      openPanel(decodeURIComponent(hash), true);
+    }
+  }
+
+  applyTitle();
+  buildList();
+  initMap();
+
+  el.btnChapters.addEventListener("click", function () {
     if (el.sidebar.classList.contains("open")) closeSidebar();
     else openSidebar();
-  }
-
-  function buildMap() {
-    map = L.map("map", {
-      zoomControl: true,
-      attributionControl: true,
-      minZoom: 4,
-      maxZoom: 18,
-      zoomSnap: 0.25,
-      zoomDelta: 0.5
-    });
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
-
-    var latlngs = [];
-    POINTS.forEach(function (p) {
-      latlngs.push([p.lat, p.lon]);
-      var m = L.marker([p.lat, p.lon], {
-        icon: iconFor(p, false),
-        title: "Chapter " + p.chapter + ": " + p.title,
-        keyboard: true,
-        riseOnHover: true
-      }).addTo(map);
-      m.on("click", function () { openPanel(p.id, true); });
-      markers[p.id] = m;
-    });
-
-    trailLine = L.polyline(latlngs, {
-      color: "#1f3864",
-      weight: 2,
-      opacity: 0.85,
-      dashArray: "6 8",
-      lineJoin: "round"
-    }).addTo(map);
-
-    fitTrail(false);
-  }
-
-  function setTrail(on) {
-    trailOn = on;
-    if (on) {
-      if (!map.hasLayer(trailLine)) trailLine.addTo(map);
-    } else if (map.hasLayer(trailLine)) {
-      map.removeLayer(trailLine);
-    }
-  }
-
-  el.btnChapters.addEventListener("click", toggleSidebar);
-  el.toggleTrail.addEventListener("change", function (ev) {
-    setTrail(ev.target.checked);
   });
+  el.btnCloseList.addEventListener("click", closeSidebar);
+  el.scrim.addEventListener("click", closeSidebar);
+  el.btnFit.addEventListener("click", function () { fitAll(true); });
   el.btnClose.addEventListener("click", closePanel);
   el.btnPrev.addEventListener("click", function () {
-    var i = indexOf(currentId);
-    if (i > 0) openPanel(POINTS[i - 1].id, true);
+    var i = STOPS.findIndex(function (s) { return s.id === currentId; });
+    if (i > 0) openPanel(STOPS[i - 1].id, true);
   });
   el.btnNext.addEventListener("click", function () {
-    var i = indexOf(currentId);
-    if (i < POINTS.length - 1) openPanel(POINTS[i + 1].id, true);
+    var i = STOPS.findIndex(function (s) { return s.id === currentId; });
+    if (i >= 0 && i < STOPS.length - 1) openPanel(STOPS[i + 1].id, true);
   });
-  el.scrim.addEventListener("click", function () {
-    closeSidebar();
+  el.btnLightboxClose.addEventListener("click", closeLightbox);
+  el.lightbox.addEventListener("click", function (e) {
+    if (e.target === el.lightbox) closeLightbox();
   });
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") {
-      if (el.panel.classList.contains("open")) closePanel();
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (!el.lightbox.hasAttribute("hidden")) closeLightbox();
+      else if (currentId) closePanel();
       else closeSidebar();
     }
-    if (!el.panel.classList.contains("open")) return;
-    if (ev.key === "ArrowLeft") el.btnPrev.click();
-    if (ev.key === "ArrowRight") el.btnNext.click();
+  });
+  window.addEventListener("resize", function () {
+    map.invalidateSize();
   });
 
-  // Open the chapter list on wide screens so the trail is easy to scan.
-  buildList();
-  buildMap();
+  // Open the region list on a wide screen so the nine chapters are visible at once.
   if (window.matchMedia("(min-width: 1100px)").matches) openSidebar();
-  requestAnimationFrame(function () { fitTrail(false); });
 
-  // Deep link: ?ch=1 or #14b
-  var params = new URLSearchParams(window.location.search);
-  var start = params.get("ch") || (location.hash ? location.hash.replace("#", "") : "");
-  if (start && byId[start]) {
-    setTimeout(function () { openPanel(start, true); }, 400);
+  window.addEventListener("hashchange", onHash);
+  if (location.hash) onHash();
+  else {
+    // After layout, fit again so the open sidebar does not hide the Kimberley pins.
+    setTimeout(function () { fitAll(false); }, 80);
   }
-
-  // Expose for screenshots / tests
-  VEWA.open = openPanel;
-  VEWA.close = closePanel;
-  VEWA.fit = fitTrail;
-  VEWA.map = function () { return map; };
 })();

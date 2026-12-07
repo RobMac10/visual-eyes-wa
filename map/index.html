@@ -4,50 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Visual Eyes WA — the trail map</title>
-  <meta name="description" content="A trail of public art across Western Australia, 1826–2026. The Big Picture from Local Stories.">
+  <title>Visual Eyes WA</title>
+  <meta name="description" content="Visual Eyes WA: Breaking Historical Bounds. The Big Picture from Local Stories. A walk of the bounds through place and time.">
   <link rel="stylesheet" href="lib/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/map.css?v=20261207c">
+  <link rel="stylesheet" href="css/map.css?v=20261207f">
 </head>
 <body>
   <a class="skip" href="#map">Skip to the map</a>
 
   <header class="topbar">
-    <button type="button" class="chapters-btn" id="btn-chapters" aria-expanded="false" aria-controls="sidebar">Chapters</button>
+    <button type="button" class="chapters-btn" id="btn-chapters" aria-expanded="false" aria-controls="sidebar">Regions</button>
     <div class="brand">
-      <p class="kicker">Visual Eyes WA</p>
-      <h1>The Big Picture from Local Stories</h1>
+      <p class="kicker" id="brand-kicker">Visual Eyes WA</p>
+      <h1 id="brand-title">The Big Picture from Local Stories</h1>
     </div>
-    <label class="trail-toggle">
-      <input type="checkbox" id="toggle-trail" checked>
-      Show the trail
-    </label>
+    <button type="button" class="fit-btn" id="btn-fit">Whole state</button>
   </header>
 
   <div id="scrim" class="scrim" hidden></div>
 
   <aside class="sidebar" id="sidebar" hidden>
     <header>
-      <h2>Chapters</h2>
-      <button type="button" class="close-btn" id="btn-close-list" aria-label="Close the chapter list">&times;</button>
+      <h2>Regions</h2>
+      <button type="button" class="close-btn" id="btn-close-list" aria-label="Close the region list">&times;</button>
     </header>
-    <p class="note">The line follows the chapters in order, from 1826 to 2026. Most pins are approximate. Brown pins are approximate; the navy pin at 14b is the artist’s site for Reflections at Wellington Dam.</p>
-    <nav class="chapter-list" id="chapter-list" aria-label="Chapters in story order"></nav>
+    <p class="note" id="opening-note">Western Australia is older than its towns. This map is a walk of the bounds, through place and through time. Choose a region, then step into a year. The map shows the places. It is not a route.</p>
+    <nav class="chapter-list" id="chapter-list" aria-label="Regions in book order"></nav>
     <footer>
       Map tiles &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
       Search engines are asked not to index this page.
     </footer>
   </aside>
 
-  <div id="map" role="application" aria-label="Trail map of Western Australia"></div>
+  <div id="map" role="application" aria-label="Map of places in Visual Eyes WA"></div>
 
   <section class="panel" id="panel" hidden aria-live="polite">
     <div class="panel-head">
       <div>
-        <p class="kicker-ch" id="panel-kicker">Chapter</p>
+        <p class="kicker-ch" id="panel-kicker">Step into a year</p>
         <h2 id="panel-title"></h2>
       </div>
-      <button type="button" class="close-btn" id="btn-close" aria-label="Close this chapter">&times;</button>
+      <button type="button" class="close-btn" id="btn-close" aria-label="Close this stop">&times;</button>
     </div>
     <div class="panel-body" id="panel-body"></div>
     <div class="panel-nav">
@@ -56,15 +53,14 @@
     </div>
   </section>
 
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" class="close-btn lightbox-close" id="btn-lightbox-close" aria-label="Close the picture">&times;</button>
+    <figure id="lightbox-figure"></figure>
+  </div>
+
   <script src="lib/leaflet/leaflet.js"></script>
-  <script src="js/places.js?v=20261207c"></script>
-  <script src="js/map.js?v=20261207c"></script>
-  <script>
-    document.getElementById("btn-close-list").addEventListener("click", function () {
-      document.getElementById("btn-chapters").click();
-    });
-    // The scrim element starts without the hidden attribute once JS runs; keep it in the DOM.
-    document.getElementById("scrim").removeAttribute("hidden");
-  </script>
+  <script src="js/config.js?v=20261207f"></script>
+  <script src="js/places.js?v=20261207f"></script>
+  <script src="js/map.js?v=20261207f"></script>
 </body>
 </html>
