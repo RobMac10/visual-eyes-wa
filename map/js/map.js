@@ -46,7 +46,7 @@
 
   function applyTitle() {
     var shortName = CFG.titleShort || "Visual Eyes WA";
-    var sub = CFG.subtitle || "The Big Picture from Local Stories";
+    var sub = CFG.subtitle || "Travelling Down Memory Lanes";
     document.title = shortName;
     if (el.brandKicker) el.brandKicker.textContent = shortName;
     if (el.brandTitle) el.brandTitle.textContent = sub;

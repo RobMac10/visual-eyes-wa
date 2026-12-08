@@ -1,8 +1,8 @@
 /* Working title — change the title, subtitle and tagline here only. */
 window.VEWA_CONFIG = {
-  "title": "Visual Eyes WA: Breaking Historical Bounds",
+  "title": "Visual Eyes WA",
   "titleShort": "Visual Eyes WA",
-  "subtitle": "The Big Picture from Local Stories",
+  "subtitle": "Travelling Down Memory Lanes",
   "tagline": "A walk of the bounds through place and time.",
-  "version": "20261207g"
+  "version": "20261208a"
 };

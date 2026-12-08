@@ -2,7 +2,7 @@
 
 Working title and subtitle live in one place: `map/js/config.js`.
 
-This is a small companion-app page for Visual Eyes WA: Breaking Historical Bounds (The Big Picture from Local Stories). Open `index.html` or `map/index.html`. The map needs a network connection for the OpenStreetMap tiles. Leaflet is stored in `map/lib/leaflet/`.
+This is a small companion-app page for Visual Eyes WA (Travelling Down Memory Lanes). Open `index.html` or `map/index.html`. The map needs a network connection for the OpenStreetMap tiles. Leaflet is stored in `map/lib/leaflet/`.
 
 It is a walk of the bounds through place and time: an Opening plus nine regions. The map shows the places. It is not a route. Each stop lets you step into its year.
 
