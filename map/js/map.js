@@ -107,6 +107,11 @@
       if (window.matchMedia("(min-width: 900px)").matches) right += box.width + 16;
       else bottom += box.height;
     }
+    var bar = document.getElementById("chrono");
+    if (bar) {
+      var barBox = bar.querySelector(".chrono-bar");
+      if (barBox) bottom += barBox.getBoundingClientRect().height;
+    }
     return { paddingTopLeft: [left, top], paddingBottomRight: [right, bottom] };
   }
 
@@ -383,4 +388,148 @@
     // After layout, fit again so the open sidebar does not hide the Kimberley pins.
     setTimeout(function () { fitAll(false); }, 80);
   }
+
+  // Chronological play. Oldest first, one pin at a time. Local preview only.
+  var CHRONO = STOPS.slice().sort(function (a, b) {
+    var dy = (a.yearSort || 0) - (b.yearSort || 0);
+    if (dy !== 0) return dy;
+    return STOPS.indexOf(a) - STOPS.indexOf(b);
+  });
+  var shownCount = CHRONO.length;
+  var playing = false;
+  var playTimer = null;
+  var flashTimer = null;
+  var STEP_MS = 1100;
+
+  var chrono = {
+    play: document.getElementById("btn-play"),
+    pause: document.getElementById("btn-pause"),
+    replay: document.getElementById("btn-replay"),
+    range: document.getElementById("chrono-range"),
+    label: document.getElementById("chrono-label"),
+    flash: document.getElementById("year-flash")
+  };
+  if (chrono.range) chrono.range.max = String(CHRONO.length);
+
+  function yearText(s) {
+    return s && s.year ? String(s.year) : "";
+  }
+
+  function showFlash(text) {
+    if (!chrono.flash) return;
+    chrono.flash.textContent = text || "";
+    chrono.flash.classList.add("on");
+    if (flashTimer) clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () {
+      if (!playing) chrono.flash.classList.remove("on");
+    }, 900);
+  }
+
+  function setMarkerVisible(s, visible, animateDrop) {
+    var m = markers[s.id];
+    if (!m) return;
+    if (visible) {
+      if (!map.hasLayer(m)) m.addTo(map);
+      if (animateDrop) {
+        var node = m.getElement();
+        var pin = node && node.querySelector(".pin");
+        if (pin) {
+          pin.classList.remove("drop");
+          void pin.offsetWidth;
+          pin.classList.add("drop");
+        }
+      }
+    } else if (map.hasLayer(m)) {
+      map.removeLayer(m);
+    }
+  }
+
+  function applyShown(animateId) {
+    var visible = {};
+    for (var i = 0; i < shownCount; i++) visible[CHRONO[i].id] = true;
+    CHRONO.forEach(function (s) {
+      setMarkerVisible(s, !!visible[s.id], animateId && s.id === animateId);
+    });
+    if (chrono.range) chrono.range.value = String(shownCount);
+    if (chrono.label) {
+      if (shownCount <= 0) chrono.label.textContent = "No pins yet";
+      else if (shownCount >= CHRONO.length) chrono.label.textContent = "All years";
+      else chrono.label.textContent = "Up to " + yearText(CHRONO[shownCount - 1]);
+    }
+    var started = shownCount > 0 || playing;
+    if (chrono.pause) chrono.pause.disabled = !playing;
+    if (chrono.replay) chrono.replay.disabled = !started && shownCount === CHRONO.length;
+    if (chrono.play) {
+      chrono.play.disabled = playing;
+      chrono.play.textContent = (shownCount > 0 && shownCount < CHRONO.length && !playing) ? "Continue" : "Play through time";
+    }
+  }
+
+  function stopPlay() {
+    playing = false;
+    if (playTimer) {
+      clearTimeout(playTimer);
+      playTimer = null;
+    }
+  }
+
+  function dropNext() {
+    if (!playing) return;
+    if (shownCount >= CHRONO.length) {
+      stopPlay();
+      applyShown(null);
+      if (chrono.flash) chrono.flash.classList.remove("on");
+      return;
+    }
+    shownCount += 1;
+    var landed = CHRONO[shownCount - 1];
+    applyShown(landed.id);
+    showFlash(yearText(landed));
+    if (shownCount >= CHRONO.length) {
+      stopPlay();
+      applyShown(null);
+      return;
+    }
+    playTimer = setTimeout(dropNext, STEP_MS);
+  }
+
+  function startPlay(fromStart) {
+    stopPlay();
+    if (fromStart || shownCount >= CHRONO.length) shownCount = 0;
+    playing = true;
+    applyShown(null);
+    fitAll(true);
+    playTimer = setTimeout(dropNext, 350);
+  }
+
+  if (chrono.play) {
+    chrono.play.addEventListener("click", function () {
+      startPlay(shownCount >= CHRONO.length || shownCount === 0);
+    });
+  }
+  if (chrono.pause) {
+    chrono.pause.addEventListener("click", function () {
+      stopPlay();
+      applyShown(null);
+    });
+  }
+  if (chrono.replay) {
+    chrono.replay.addEventListener("click", function () {
+      startPlay(true);
+    });
+  }
+  if (chrono.range) {
+    chrono.range.addEventListener("input", function () {
+      stopPlay();
+      shownCount = parseInt(chrono.range.value, 10) || 0;
+      if (shownCount < 0) shownCount = 0;
+      if (shownCount > CHRONO.length) shownCount = CHRONO.length;
+      applyShown(null);
+      if (shownCount > 0) showFlash(yearText(CHRONO[shownCount - 1]));
+      else if (chrono.flash) chrono.flash.classList.remove("on");
+    });
+  }
+
+  applyShown(null);
+
 })();

@@ -53,6 +53,22 @@
     </div>
   </section>
 
+
+  <div class="chrono" id="chrono" aria-label="Play through time">
+    <div class="year-flash" id="year-flash" aria-live="polite"></div>
+    <div class="chrono-bar">
+      <div class="chrono-buttons">
+        <button type="button" class="chrono-btn primary" id="btn-play">Play through time</button>
+        <button type="button" class="chrono-btn" id="btn-pause" disabled>Pause</button>
+        <button type="button" class="chrono-btn" id="btn-replay" disabled>Replay</button>
+      </div>
+      <label class="chrono-slider">
+        <span class="chrono-slider-label" id="chrono-label">All years</span>
+        <input type="range" id="chrono-range" min="0" max="47" step="1" value="47" aria-label="Show pins up to this year">
+      </label>
+    </div>
+  </div>
+
   <div id="lightbox" class="lightbox" hidden>
     <button type="button" class="close-btn lightbox-close" id="btn-lightbox-close" aria-label="Close the picture">&times;</button>
     <figure id="lightbox-figure"></figure>
