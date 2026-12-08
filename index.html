@@ -25,20 +25,18 @@
 </head>
 <body>
   <main>
-    <p class="kicker" id="kicker">Visual Eyes WA</p>
     <h1 id="title">Visual Eyes WA</h1>
     <p class="sub" id="subtitle">Travelling Down Memory Lanes</p>
     <p>A walk of the bounds through place and time. Nine regions, and the years you can step into. The map shows the places. It is not a route.</p>
     <p><a class="btn" href="map/">Open the map</a></p>
     <footer>Search engines are asked not to index this page.</footer>
   </main>
-  <script src="map/js/config.js?v=20261208a"></script>
+  <script src="map/js/config.js?v=20261208b"></script>
   <script>
     (function () {
       var c = window.VEWA_CONFIG;
       if (!c) return;
       document.title = c.titleShort || c.title;
-      document.getElementById("kicker").textContent = c.titleShort || "Visual Eyes WA";
       document.getElementById("title").textContent = c.title;
       document.getElementById("subtitle").textContent = c.subtitle;
     })();

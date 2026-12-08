@@ -4,5 +4,5 @@ window.VEWA_CONFIG = {
   "titleShort": "Visual Eyes WA",
   "subtitle": "Travelling Down Memory Lanes",
   "tagline": "A walk of the bounds through place and time.",
-  "version": "20261208a"
+  "version": "20261208b"
 };
